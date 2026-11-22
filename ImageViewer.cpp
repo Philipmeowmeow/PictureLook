@@ -5,7 +5,7 @@ ImageViewer::ImageViewer(QWidget *parent)
 {
     m_lb = new QLabel(this);
     m_pm = new QPixmap;
-    
+    m_lb->setFixedSize(600,600);
    
 }
 

@@ -60,6 +60,8 @@ void MainWindow::buildActions()
             emit sendFilePath(m_fileDlg->getOpenFileName(this,"选择图片",m_core->m_lastDirectoryPath,"图片 (*.png *.jpg *.jpeg *.bmp *.webp)"));
             m_core->openImage();
         });
+    connect(m_nextAct,&QAction::triggered,m_core,&Core::openNextImage);  
+    connect(m_lastAct,&QAction::triggered,m_core,&Core::openLastImage);  
 }
 
 
