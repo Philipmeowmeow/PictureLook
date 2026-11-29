@@ -1,19 +1,18 @@
 #pragma once
 
 #include <QWidget>
-#include <QLabel>
-#include <QPixmap>
 #include <QImage>
+#include <QPainter>
 class ImageViewer: public QWidget
 {
     Q_OBJECT
 
 public:
     explicit ImageViewer(QWidget *parent = nullptr);
-    void putImage(QString path);
+    void setImage(QImage _image);
+protected:
+    void paintEvent(QPaintEvent *event) override;
 private:
-    QLabel *m_lb;
-    QPixmap *m_pm;
-    QImage currentImg;
+    QImage m_image;
 signals:
 };

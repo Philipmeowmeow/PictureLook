@@ -16,7 +16,9 @@ void Core::getFilePath(QString _filePath)
     const QFileInfo fi(m_filePath);
     m_lastDirectoryPath = fi.absolutePath();
     scanCurrentDirectory(m_lastDirectoryPath);
+    m_fileindex = m_fileList.indexOf(fi.absoluteFilePath());
     qDebug()<<"this DirectoryPath is"<<m_lastDirectoryPath;
+   
 }
 
 
@@ -27,7 +29,11 @@ void Core::setImageViewer(ImageViewer *_iv)
 
 void Core::openImage()
 {
-    m_iv->putImage(m_filePath);
+   setCurrentImage(m_fileindex);
+    if (m_currentImage.isNull())
+        return;
+    m_iv->setImage(m_currentImage);
+
 }
 
 void Core::scanCurrentDirectory(const QString &dir)
@@ -38,10 +44,25 @@ void Core::scanCurrentDirectory(const QString &dir)
         QDir::Files | QDir::Readable, QDir::NoSort);
 
     m_fileList.clear();
+    m_images.clear();
     for (const QFileInfo &fi : list)
         m_fileList << fi.absoluteFilePath();
     qDebug()<<m_fileList.size();
+    for(int i = 0; i < m_fileList.size(); i++)
+         m_images.append(QImage(m_fileList.at(i)));
+   
 }
+
+void Core::setCurrentImage(int _imageIndex)
+{
+    if(m_images.empty())
+        return;
+    if (m_images.at(_imageIndex).isNull())
+        return;
+    m_currentImage = m_images.at(_imageIndex);
+}
+
+
 
 void Core::openNextImage()
 {
@@ -50,7 +71,7 @@ void Core::openNextImage()
         return;
     }
     m_filePath = m_fileList.at(++m_fileindex);
-     m_iv->putImage(m_filePath);
+    openImage();
 }
 void Core::openLastImage()
 {
@@ -59,5 +80,5 @@ void Core::openLastImage()
         return;
     }
     m_filePath = m_fileList.at(--m_fileindex);
-     m_iv->putImage(m_filePath);
+    openImage();
 }

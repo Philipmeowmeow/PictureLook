@@ -6,6 +6,7 @@ MainWindow::MainWindow(QWidget *parent)
     , ui(new Ui::MainWindow)
 {
     ui->setupUi(this);
+    m_fileDlg = new QFileDialog(); 
     m_shell = new Shell(this);
     m_core = new Core(this);
     m_core->setImageViewer(m_shell->getImageViewer());
@@ -25,8 +26,8 @@ MainWindow::~MainWindow()
 void MainWindow::buildToolBar()
 {
     m_toolBar = addToolBar("主菜单");
-    m_toolBar->setObjectName("mainToolBar");        // ← 别漏，见后面
-    m_toolBar->setMovable(false);                   // 图片浏览器建议固定
+    m_toolBar->setObjectName("mainToolBar");  
+    m_toolBar->setMovable(false);        
     m_toolBar->setFloatable(false);
     m_toolBar->setIconSize(QSize(80, 40));
     m_toolBar->setToolButtonStyle(Qt::ToolButtonIconOnly);

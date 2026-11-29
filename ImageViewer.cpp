@@ -3,22 +3,29 @@
 ImageViewer::ImageViewer(QWidget *parent)
     : QWidget{parent}
 {
-    m_lb = new QLabel(this);
-    m_pm = new QPixmap;
-    m_lb->setFixedSize(600,600);
+
    
 }
 
-void ImageViewer::putImage(QString path)
+void ImageViewer::setImage(QImage _image)
 {
-    currentImg = QImage(path);
-    if(currentImg.isNull()) {
-        *m_pm = QPixmap();
-        m_lb->setText("无法加载：");
+    update();
+    m_image = _image;
+}
+
+
+
+void ImageViewer::paintEvent(QPaintEvent *event)
+{
+    QPainter p(this);
+    p.fillRect(this->geometry(),QColor(Qt::black));
+    if(m_image.isNull())
         return;
-    }
-    *m_pm = QPixmap::fromImage(currentImg);
-     m_lb->setPixmap(m_pm->scaled(m_lb->size(),
-                                      Qt::KeepAspectRatio,
-                                      Qt::SmoothTransformation));
+     p.setRenderHint(QPainter::SmoothPixmapTransform, true);
+
+    const QSizeF s = QSizeF(m_image.size()).scaled(size(), Qt::KeepAspectRatio);
+    const QRectF target(QPointF((width()  - s.width())  / 2.0,
+                                (height() - s.height()) / 2.0), s);
+    p.drawImage(target, m_image);
+
 }
