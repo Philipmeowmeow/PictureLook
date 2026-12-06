@@ -9,6 +9,7 @@
 #include <QToolTip>
 #include <QStyle>
 #include <QFileDialog>
+#include <QMessageBox>
 QT_BEGIN_NAMESPACE
 namespace Ui {
     class MainWindow;
@@ -26,6 +27,7 @@ public:
     void sendFilePath(QString _filePath);
     void sendDirectoryPath(QString _directoryPath);
 private:
+    void editMsgBox(QMessageBox &_Msgbox); 
     void buildToolBar();
     void buildActions();
     Ui::MainWindow *ui;
@@ -36,5 +38,5 @@ private:
     QAction *m_lastAct;
     QAction *m_nextAct;
     QFileDialog *m_fileDlg;
-    
+    QMessageBox m_mbox;
 };

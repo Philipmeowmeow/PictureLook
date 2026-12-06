@@ -12,14 +12,20 @@
 class Core: public QObject
 {
     Q_OBJECT
-
 public:
+    struct ImageInfo
+    {
+        QString name = "NULL";
+        QString type = "NULL";
+        int size = 0;
+    };
     explicit Core(QObject *parent = nullptr);
     void getFilePath(QString _filePath);
     void setImageViewer(ImageViewer *_iv);
     void openImage();
     void openNextImage();
     void openLastImage();
+    ImageInfo getCurrentImageInfo();
     QString m_lastDirectoryPath;
 private:
     QString m_filePath;
@@ -29,5 +35,7 @@ private:
     void scanCurrentDirectory(const QString &dir);
     void setCurrentImage(int _imageIndex);
     QImage m_currentImage;
-    QList<QImage> m_images;
+    
+    QFileInfo m_currentFileInfo;
+    ImageInfo m_CurrentImageInfo = {};
 };

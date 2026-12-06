@@ -15,6 +15,7 @@ MainWindow::MainWindow(QWidget *parent)
     buildToolBar();
     setCentralWidget(m_shell);
     setWindowTitle("PictureLook");  
+
 }
 
 MainWindow::~MainWindow()
@@ -22,6 +23,13 @@ MainWindow::~MainWindow()
     delete ui;
 }
 
+void MainWindow::editMsgBox(QMessageBox &_Msgbox)
+{
+   
+    _Msgbox.setText(m_core->getCurrentImageInfo().name +
+                    "\n"+
+                    QString::number(m_core->getCurrentImageInfo().size));
+}
 
 void MainWindow::buildToolBar()
 {
@@ -63,6 +71,12 @@ void MainWindow::buildActions()
         });
     connect(m_nextAct,&QAction::triggered,m_core,&Core::openNextImage);  
     connect(m_lastAct,&QAction::triggered,m_core,&Core::openLastImage);  
+    connect(m_shell->m_btn_fileDlg,&QPushButton::clicked,this,[this]
+        {
+            
+            editMsgBox(this->m_mbox);
+            m_mbox.show();
+        });
 }
 
 
